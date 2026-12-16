@@ -320,7 +320,7 @@ section.paper-title dl.hero__facts.spec { display: grid; grid-template-columns: 
 @media (min-width: 1280px) { .ops__pic { display: none; } }
 @media (min-width: 1024px) and (max-width: 1279px) { .ops__ppic { display: none; } }
 /* phone and tablet: the phase's photograph right under its line, before the jobs, so it is seen without scrolling the list */
-@media (max-width: 1023px) { .ops .ops__phase[data-active] { display: flex; flex-direction: column; } .ops__pd { order: 1; } .ops__ppic { order: 2; margin: 0 0 var(--s-3); } .ops__items { order: 3; } .ops__ppic img { aspect-ratio: 16 / 9; } }
+@media (max-width: 1023px) { .ops .ops__phase[data-active] { display: flex; flex-direction: column; } .ops__pd { order: 1; } .ops__ppic { order: 2; margin: 0 0 var(--s-3); align-self: stretch; } .ops__items { order: 3; } .ops__ppic img { aspect-ratio: 16 / 9; } }
 .ops__ph { display: grid; gap: 4px; margin: 0 0 var(--s-2); font-family: var(--font-display); font-weight: 800; font-size: 22px; line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); }
 .ops__ph .code { font-family: var(--font-mono); font-weight: 600; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
 .ops__ph .code__n { margin-right: 6px; padding: 1px 5px; border-radius: 3px; background: var(--ink); color: var(--bg); }
