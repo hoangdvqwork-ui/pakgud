@@ -1,0 +1,10 @@
+/* Brand type (PakGud - Brand identity.md, Direction F), self-hosted, OFL.
+   Each file is one face subset to Latin + Vietnamese (fontTools), so the page loads four files:
+   - Bricolage Grotesque ExtraBold (brand master variable font, wdth 100, wght 800, opsz 24-96 kept): headlines;
+   - Be Vietnam Pro Regular and SemiBold: text and subheads;
+   - JetBrains Mono SemiBold: the ticket codes (labels, phases, timings, numbers). */
+@font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 800; font-display: swap; src: url(/demo/fonts/bricolage-800.woff2) format("woff2"); }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-weight: 400; font-display: swap; src: url(/demo/fonts/be-vietnam-pro-regular.woff2) format("woff2"); }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-weight: 600; font-display: swap; src: url(/demo/fonts/be-vietnam-pro-semibold.woff2) format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url(/demo/fonts/jetbrains-mono-600.woff2) format("woff2"); }
+:root { --f-display: "Bricolage Grotesque"; --f-body: "Be Vietnam Pro"; --f-mono: "JetBrains Mono"; }
