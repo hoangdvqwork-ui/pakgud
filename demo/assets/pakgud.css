@@ -289,7 +289,7 @@ section.paper-title dl.hero__facts.spec { display: grid; grid-template-columns: 
   .toc a { min-height: 30px; padding-block: 3px; }
 }
 
-/* ---------- 5 Bản đồ: the operations map (components/OpsMap.tsx). Desktop: hub, three phase trees, a reading
+/* ---------- 5 Quy trình: the process and its operations map (components/OpsMap.tsx). Desktop: the timeline rail, three phase trees, a reading
    panel beside them. Phone and tablet: one phase at a time, each job opening in place. Nothing overlaps. */
 .ops { --spine: color-mix(in oklab, var(--ink) 30%, transparent); display: grid; gap: var(--s-4); }
 .ops__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3) var(--s-5); }
@@ -309,17 +309,26 @@ section.paper-title dl.hero__facts.spec { display: grid; grid-template-columns: 
 .ops__tree { grid-column: 1 / span 9; display: grid; }
 .ops__panel { grid-column: 10 / span 3; }
 
-/* the hub and the rule that feeds the three phases */
-.ops__hub { justify-self: start; display: inline-flex; align-items: baseline; gap: var(--s-3); margin: 0; padding: 9px 16px; border-radius: 999px; background: var(--ink); color: var(--bg); font-weight: 600; font-size: 15px; }
-.ops__hub .code { color: color-mix(in oklab, var(--bg) 70%, transparent); font-size: 11px; }
-.ops__phases { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); padding-top: var(--s-5); }
-.ops__phases::before { content: ""; position: absolute; top: 0; left: 0; right: calc((100% - 2 * var(--gutter)) / 3 - 1.5px); height: var(--s-5); border-top: 1.5px solid var(--spine); border-left: 1.5px solid var(--spine); margin-top: calc(-1 * var(--s-4)); height: calc(var(--s-4) + var(--s-5)); border-top-left-radius: 0; }
-.ops__phase { position: relative; min-width: 0; }
-.ops__phase::before { content: ""; position: absolute; top: calc(-1 * (var(--s-4) + var(--s-5))); left: 0; width: 0; height: calc(var(--s-4) + var(--s-5)); border-left: 1.5px solid var(--spine); }
+.ops__phases { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); }
+.ops__phases { grid-template-rows: auto auto auto 1fr auto; }
+.ops__phase { position: relative; min-width: 0; display: grid; grid-row: span 5; grid-template-rows: subgrid; }
+.ops__ph p.code { margin: 0; }
+.ops__ph h3 { margin: 0; font: inherit; }
+.ops__ppic { margin: var(--s-5) 0 0; border-radius: var(--r-md); overflow: hidden; align-self: end; }
+.ops__ppic img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform 600ms cubic-bezier(.16, 1, .3, 1); }
+@media (hover: hover) { .ops__phase:hover .ops__ppic img { transform: scale(1.03); } }
+@media (min-width: 1280px) { .ops__pic { display: none; } }
+@media (min-width: 1024px) and (max-width: 1279px) { .ops__ppic { display: none; } }
+@media (max-width: 1023px) { .ops__ppic img { aspect-ratio: 16 / 9; } .ops__ppic { margin-top: var(--s-4); } }
 .ops__ph { display: grid; gap: 4px; margin: 0 0 var(--s-2); font-family: var(--font-display); font-weight: 800; font-size: 22px; line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); }
 .ops__ph .code { font-family: var(--font-mono); font-weight: 600; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
 .ops__ph .code__n { margin-right: 6px; padding: 1px 5px; border-radius: 3px; background: var(--ink); color: var(--bg); }
 .ops__ph-l { display: inline-flex; align-items: center; gap: 8px; }
+.ops__pd { margin: 0 0 var(--s-3); font-size: 14.5px; line-height: 1.5; color: var(--ink); max-width: 46ch; }
+.ops__fig { margin: 0; font-size: 11px; color: var(--muted); }
+.ops__pic { position: relative; margin: calc(-1 * var(--s-5)) calc(-1 * var(--s-5)) var(--s-1); aspect-ratio: 3 / 2; overflow: hidden; border-radius: 11px 11px 0 0; background: var(--surface); }
+.ops__pic > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 420ms ease; }
+.ops__pic > img.is-on { opacity: 1; }
 .ops__done { width: 16px; height: 16px; background: var(--orange); -webkit-mask: var(--tick) center / contain no-repeat; mask: var(--tick) center / contain no-repeat; }
 
 /* the tree: a spine per phase, a short tick into each job */
@@ -357,6 +366,7 @@ section.paper-title dl.hero__facts.spec { display: grid; grid-template-columns: 
   .ops__node { min-height: 30px; padding-block: 4px; font-size: 13.5px; }
   .ops__ph { font-size: 19px; }
   .ops__panel { padding: var(--s-4); }
+  .ops__pic { margin: calc(-1 * var(--s-4)) calc(-1 * var(--s-4)) 0; aspect-ratio: 16 / 9; }
 
 }
 
@@ -365,9 +375,7 @@ section.paper-title dl.hero__facts.spec { display: grid; grid-template-columns: 
   .ops__tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface); border: 1px solid color-mix(in oklab, var(--ink) 14%, transparent); }
   .ops__tree { grid-column: 1 / span 7; }
   .ops__panel { grid-column: 8 / span 5; }
-  .ops__hub { display: none; }
   .ops__phases { display: block; padding: 0; }
-  .ops__phases::before, .ops__phase::before { display: none; }
   .ops__phase { display: none; }
   .ops__phase[data-active] { display: block; }
   .ops__ph { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -392,9 +400,7 @@ section.paper-title dl.hero__facts.spec { display: grid; grid-template-columns: 
   .ops__tab[aria-pressed="true"] .ops__tab-w { color: color-mix(in oklab, var(--bg) 70%, transparent); }
   .ops__body { display: block; }
   .ops__panel { display: none; }
-  .ops__hub { display: none; }
   .ops__phases { display: block; margin: 0; padding: 0; }
-  .ops__phases::before, .ops__phase::before { display: none; }
   .ops__phase { display: none; }
   .ops__phase[data-active] { display: block; }
   .ops__ph { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -410,7 +416,7 @@ section.paper-title dl.hero__facts.spec { display: grid; grid-template-columns: 
   .ops__chips { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ops__chip, .ops__node, .ops__next, .ops__tab { transition: none; }
+  .ops__chip, .ops__node, .ops__next, .ops__tab, .ops__pic > img { transition: none; }
 }
 
 @media (min-width: 1024px) and (max-width: 1279px) and (max-height: 820px) { .ops__tab { min-height: 44px; padding-block: 4px; } }
@@ -446,14 +452,10 @@ section.paper-title dl.hero__facts.spec { display: grid; grid-template-columns: 
   #danh-cho-ai .tile p:not(.code) { grid-column: 1 / -1; }
 }
 
-/* ---------- 6 Quy trình: a schematic timeline (founder, Dec 16: no pinned scroll, nothing generic).
-   From 1024 one rail runs across the page, each phase a column under its own segment; the marks are the
-   copy's: D-3 tuần, chốt phương án, load-in D-1, show, and the flow check D-2 to D-1 in orange at the end of
-   Triển khai. Under 1024 the rail turns down the left edge. Segments are equal: the dates vary by show. */
-.tl { list-style: none; margin: var(--s-7) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto 1fr auto; column-gap: var(--gutter); }
-.tl__step { position: relative; display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: var(--s-3); min-width: 0; }
-.tl__rail { position: relative; height: 42px; margin: 0 calc(-1 * var(--gutter)) var(--s-3) 0; }
-.tl__step:last-child .tl__rail { margin-right: 0; }
+/* ---------- the timeline rail over the three phases of the process map (from 1280): the copy's marks, D-3 tuần,
+   chốt phương án, load-in D-1, show, and the flow check D-2 to D-1 in orange at the end of Triển khai. Equal
+   segments: the dates vary by show (the footnote). Under 1280 the phase buttons carry the timing instead. */
+.tl__rail { position: relative; height: 42px; margin: 0 calc(-1 * var(--gutter)) var(--s-4) 0; }
 .tl__rail::before { content: ""; position: absolute; left: 0; right: 0; bottom: 5px; height: 2px; background: var(--ink); }
 .tl__mark, .tl__check { position: absolute; top: 0; margin: 0; white-space: nowrap; font-size: 11px; color: var(--ink); }
 .tl__mark { left: 0; }
@@ -462,46 +464,10 @@ section.paper-title dl.hero__facts.spec { display: grid; grid-template-columns: 
 .tl__mark--end::after { left: auto; right: 0; border-color: var(--orange); background: var(--orange); }
 .tl__check { right: calc(var(--gutter) + var(--s-4)); color: var(--orange); }
 .tl__check::after { content: ""; position: absolute; left: 0; right: 0; top: 33px; height: 6px; border-radius: 3px; background: var(--orange); }
-.tl__when { color: var(--muted); font-size: 11px; }
-.tl__when .code__n { margin-right: 4px; }
-.tl__step h3 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.05; letter-spacing: -0.02em; color: var(--ink); }
-.tl__d { margin: 0; max-width: 42ch; }
-.tl__pic { margin: var(--s-3) 0 0; border-radius: var(--r-md); overflow: hidden; align-self: end; }
-.tl__pic img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform 600ms cubic-bezier(.16, 1, .3, 1); }
-.tl__step:nth-child(2) .tl__pic img { object-position: 50% 35%; }
-@media (hover: hover) { .tl__step:hover .tl__pic img { transform: scale(1.03); } }
-.tl__step:hover .tl__mark::after { background: var(--ink); }
-#quy-trinh .pc-note { margin-top: var(--s-6); }
-@media (min-width: 1024px) and (max-height: 820px) { .tl { margin-top: var(--s-5); } .tl__pic img { aspect-ratio: 16 / 9; } }
-
-/* under 1024: the rail down the left edge; each phase opens on its mark */
-@media (max-width: 1023px) {
-  .tl { display: block; margin-top: var(--s-6); }
-  .tl__step { display: grid; grid-template-rows: none; row-gap: var(--s-2); padding: 0 0 var(--s-7) 32px; }
-  .tl__step:last-child { padding-bottom: 44px; }
-  .tl__rail { position: static; height: auto; margin: 0; }
-  .tl__rail::before { left: 5px; right: auto; top: 6px; bottom: 0; width: 2px; height: auto; }
-  .tl__step:last-child .tl__rail::before { bottom: 16px; }
-  .tl__mark { position: static; display: block; font-size: 12px; }
-  .tl__mark::after { left: 0; top: 2px; }
-  .tl__mark--end { position: absolute; left: 32px; right: auto; top: auto; bottom: 0; }
-  .tl__mark--end::after { left: -32px; right: auto; top: 1px; }
-  .tl__check { display: none; }
-  .tl__pic { margin-top: var(--s-2); }
-}
-@media (min-width: 640px) and (max-width: 1023px) {
-  .tl__step { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); column-gap: var(--gutter); align-items: start; }
-  .tl__step > :not(.tl__pic) { grid-column: 1; }
-  .tl__pic { grid-column: 2; grid-row: 1 / span 4; margin: 0; align-self: start; }
-  .tl__pic img { aspect-ratio: 4 / 3; }
-}
-@media (max-width: 639px) {
-  .tl__step { padding-bottom: var(--s-6); }
-  .tl__step h3 { font-size: 24px; }
-  .tl__pic img { aspect-ratio: 16 / 9; }
-}
-@media (prefers-reduced-motion: reduce) { .tl__pic img { transition: none; } .tl__step:hover .tl__pic img { transform: none; } }
-@media (min-width: 1024px) and (max-width: 1279px) { .tl__when { letter-spacing: 0.01em; font-size: 10.5px; } }
+.ops__phase:last-child .tl__rail { margin-right: 0; }
+.ops__phase[data-active] .tl__mark:not(.tl__mark--end)::after { background: var(--ink); }
+#quy-trinh .pc-note { margin-top: var(--s-5); }
+@media (max-width: 1279px) { .ops__rail { display: none; } }
 
 /* ---------- the pause between §3 and §4: one photograph, a screen tall, inside the .wrap's edges */
 main > section.interlude > .wrap { display: flex; height: 100%; }
@@ -511,3 +477,6 @@ main > section.interlude > .wrap { display: flex; height: 100%; }
 /* the five task lists open: §3 grows with them instead of running under the pause */
 main > section#dich-vu:has(.svc[data-open]) { height: auto; min-height: 100svh; }
 @media (min-width: 1024px) { #dich-vu .section-head { margin-bottom: var(--s-6); } .svc__row { padding-block: var(--s-3); } }
+/* the jobs keep their own height inside the shared row; the reading panel stays in view while the columns scroll */
+.ops__items { align-content: start; align-self: start; }
+@media (min-width: 1024px) { .ops__panel { position: sticky; top: calc(var(--nav, 72px) + var(--s-4)); } }
