@@ -1,7 +1,7 @@
 /* PakGud on top of the tasteskill kit. Loaded last.
    Colours and type are the locked identity (PakGud - Brand identity.md, Direction F):
    Gud Navy #142360, Ticket Cream #F3EEE4, Black, Gud Orange #FF5B1F (signal only: never text on cream).
-   Bricolage Grotesque ExtraBold for headlines, Be Vietnam Pro for text, JetBrains Mono for the ticket codes
+   Bricolage Grotesque ExtraBold for headlines, Be Vietnam Pro for text, Space Grotesk for the ticket codes
    (fonts.css). Signature details (web-design-studio signature pass), each used one way everywhere:
    1. .code: the ticket code, mono uppercase, for every meta line (kind, place, phase, timing, group);
    2. the checkbox tick (the u of the logo) for every task and every job PakGud takes;
@@ -16,7 +16,7 @@
   --orange: #ff5b1f; --black: #000;
   --font-display: var(--f-display), "Arial", sans-serif;
   --font-text: var(--f-body), Arial, sans-serif;
-  --font-mono: var(--f-mono), ui-monospace, Menlo, monospace;
+  --font-mono: var(--f-mono), var(--f-body), system-ui, sans-serif;
   --display-weight: 800;
   --display-tracking: -0.035em;
   --display-tracking-xl: -0.045em;
@@ -319,7 +319,8 @@ section.paper-title dl.hero__facts.spec { display: grid; grid-template-columns: 
 @media (hover: hover) { .ops__phase:hover .ops__ppic img { transform: scale(1.03); } }
 @media (min-width: 1280px) { .ops__pic { display: none; } }
 @media (min-width: 1024px) and (max-width: 1279px) { .ops__ppic { display: none; } }
-@media (max-width: 1023px) { .ops__ppic img { aspect-ratio: 16 / 9; } .ops__ppic { margin-top: var(--s-4); } }
+/* phone and tablet: the phase's photograph right under its line, before the jobs, so it is seen without scrolling the list */
+@media (max-width: 1023px) { .ops .ops__phase[data-active] { display: flex; flex-direction: column; } .ops__pd { order: 1; } .ops__ppic { order: 2; margin: 0 0 var(--s-3); } .ops__items { order: 3; } .ops__ppic img { aspect-ratio: 16 / 9; } }
 .ops__ph { display: grid; gap: 4px; margin: 0 0 var(--s-2); font-family: var(--font-display); font-weight: 800; font-size: 22px; line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); }
 .ops__ph .code { font-family: var(--font-mono); font-weight: 600; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
 .ops__ph .code__n { margin-right: 6px; padding: 1px 5px; border-radius: 3px; background: var(--ink); color: var(--bg); }
@@ -480,3 +481,4 @@ main > section#dich-vu:has(.svc[data-open]) { height: auto; min-height: 100svh; 
 /* the jobs keep their own height inside the shared row; the reading panel stays in view while the columns scroll */
 .ops__items { align-content: start; align-self: start; }
 @media (min-width: 1024px) { .ops__panel { position: sticky; top: calc(var(--nav, 72px) + var(--s-4)); } }
+.ops__bar > .ops__count { flex-basis: 100%; }
