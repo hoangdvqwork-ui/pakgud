@@ -234,7 +234,7 @@ section.paper-title dl.hero__facts.spec { display: grid; grid-template-columns: 
             mask: radial-gradient(circle 10px at calc(100% - 64px) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 10px at calc(100% - 64px) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; }
   .ticket__main { padding: var(--s-4); }
   .ticket__mark { width: 26px; }
-  .call__num { font-size: 26px; }
+  .call__num { font-size: clamp(22px, 6.6vw, 28px); white-space: nowrap; }
 }
 
 .band-pic > img, .pic > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -482,3 +482,78 @@ main > section#dich-vu:has(.svc[data-open]) { height: auto; min-height: 100svh; 
 .ops__items { align-content: start; align-self: start; }
 @media (min-width: 1024px) { .ops__panel { position: sticky; top: calc(var(--nav, 72px) + var(--s-4)); } }
 .ops__bar > .ops__count { flex-basis: 100%; }
+
+/* ---------- Bảng 1 list preview (components/Roster.tsx), from 1024: the table at the left without thumbnails, a
+   highlight bar sliding to the row under the pointer, its photograph in one fixed frame at the right. */
+.roster-lp__frame { display: none; }
+@media (min-width: 1024px) {
+  .roster-lp { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  .roster-lp__box { grid-column: 1 / span 8; position: relative; isolation: isolate; }
+  .roster-lp__bar { position: absolute; left: 0; right: 0; top: 0; height: 0; z-index: -1; border-radius: 6px; background: var(--surface); box-shadow: inset 3px 0 0 var(--orange); transition: transform 380ms cubic-bezier(.2, .7, .2, 1), height 380ms cubic-bezier(.2, .7, .2, 1); }
+  .roster-lp .roster__pic { display: none; }
+  .roster-lp .roster tbody th { width: 30%; }
+  .roster-lp .roster tbody th, .roster-lp .roster thead th:first-child { padding-left: var(--s-4); }
+  .roster-lp .roster tbody tr { cursor: default; }
+  .roster-lp .roster tbody tr:not([data-on]) .roster__name { color: color-mix(in oklab, var(--ink) 55%, var(--bg)); transition: color 240ms ease; }
+  .roster-lp__frame { grid-column: 9 / span 4; display: block; position: sticky; top: calc(var(--nav, 72px) + var(--s-4)); margin: 0; aspect-ratio: 1 / 1; border-radius: var(--r-md); overflow: hidden; background: var(--surface); --notch: 12px; }
+  .roster-lp__frame > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.03); transition: opacity 420ms ease, transform 700ms cubic-bezier(.16, 1, .3, 1); }
+  .roster-lp__frame > img.is-on { opacity: 1; transform: none; }
+}
+@media (min-width: 1024px) and (max-height: 820px) { .roster-lp__frame { aspect-ratio: 5 / 4; } }
+@media (prefers-reduced-motion: reduce) { .roster-lp__bar, .roster-lp__frame > img, .roster__name { transition: none; } }
+@media (min-width: 1024px) {
+  .roster-lp .roster tbody th { width: 31%; }
+  .roster-lp .roster td:nth-child(2) { width: 15%; }
+  .roster-lp .roster td:nth-child(3) { width: 21%; }
+  .roster-lp .roster__name { font-size: clamp(26px, 1.4vw + 10px, 32px); }
+}
+
+/* ---------- the hero headline on a ticket (components/HeroTicket.tsx). Navy main part with the headline, a
+   perforated stub with a dithered ground and the tick. --tear (0-1) pulls the stub off along the perforation;
+   --mx moves a glare across the main part: the pointer drives both on desktop, the scroll on touch screens. */
+.adm { --stub: 104px; --tear: 0; --mx: -0.3; --n: 11px; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--stub); }
+.adm__main { position: relative; overflow: hidden; display: grid; gap: var(--s-4); padding: var(--s-6) var(--s-7) var(--s-6) var(--s-6); background: var(--ink); color: var(--bg); border-radius: var(--r-lg) 0 0 var(--r-lg);
+  -webkit-mask: radial-gradient(circle var(--n) at 100% 0, #0000 98%, #000), radial-gradient(circle var(--n) at 100% 100%, #0000 98%, #000); -webkit-mask-composite: source-in;
+          mask: radial-gradient(circle var(--n) at 100% 0, #0000 98%, #000), radial-gradient(circle var(--n) at 100% 100%, #0000 98%, #000); mask-composite: intersect; }
+.adm__main > .code { color: color-mix(in oklab, var(--bg) 72%, transparent); }
+.title-main .adm__main h1 { color: var(--bg); }
+.adm__main::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent calc(var(--mx) * 100% - 14%), color-mix(in oklab, var(--bg) 16%, transparent) calc(var(--mx) * 100%), transparent calc(var(--mx) * 100% + 14%)); }
+.adm__stub { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: var(--s-4); padding: var(--s-5) 0; color: var(--bg); border-radius: 0 var(--r-lg) var(--r-lg) 0; border-left: 2px dashed color-mix(in oklab, var(--bg) 45%, transparent);
+  background: radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--bg) 24%, transparent) 0.7px, transparent 1.1px) 0 0 / 4px 4px, var(--ink);
+  -webkit-mask: radial-gradient(circle var(--n) at 0 0, #0000 98%, #000), radial-gradient(circle var(--n) at 0 100%, #0000 98%, #000); -webkit-mask-composite: source-in;
+          mask: radial-gradient(circle var(--n) at 0 0, #0000 98%, #000), radial-gradient(circle var(--n) at 0 100%, #0000 98%, #000); mask-composite: intersect;
+  transform-origin: 0 100%; transform: translateX(calc(var(--tear) * 12px)) rotate(calc(var(--tear) * -1.5deg)); transition: transform 520ms cubic-bezier(.2, .7, .2, 1); }
+.adm__no, .adm__kind { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 11px; letter-spacing: 0.12em; color: color-mix(in oklab, var(--bg) 80%, transparent); white-space: nowrap; }
+.adm__tick { width: 30px; height: 30px; color: var(--orange); flex: none; }
+@media (hover: hover) and (pointer: fine) { .adm { cursor: default; } }
+@media (max-width: 1023px) { .adm { --stub: 80px; } .adm__main { padding: var(--s-5); } }
+/* a phone: the stub under the headline, the perforation across */
+@media (max-width: 639px) {
+  .adm { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 52px; --n: 9px; }
+  .adm__main { padding: var(--s-5) var(--s-4); border-radius: var(--r-lg) var(--r-lg) 0 0;
+    -webkit-mask: radial-gradient(circle var(--n) at 0 100%, #0000 98%, #000), radial-gradient(circle var(--n) at 100% 100%, #0000 98%, #000); -webkit-mask-composite: source-in;
+            mask: radial-gradient(circle var(--n) at 0 100%, #0000 98%, #000), radial-gradient(circle var(--n) at 100% 100%, #0000 98%, #000); mask-composite: intersect; }
+  .adm__stub { flex-direction: row; padding: 0 var(--s-4); border-left: 0; border-top: 2px dashed color-mix(in oklab, var(--bg) 45%, transparent); border-radius: 0 0 var(--r-lg) var(--r-lg);
+    -webkit-mask: radial-gradient(circle var(--n) at 0 0, #0000 98%, #000), radial-gradient(circle var(--n) at 100% 0, #0000 98%, #000); -webkit-mask-composite: source-in;
+            mask: radial-gradient(circle var(--n) at 0 0, #0000 98%, #000), radial-gradient(circle var(--n) at 100% 0, #0000 98%, #000); mask-composite: intersect;
+    transform-origin: 0 0; transform: translateY(calc(var(--tear) * 10px)) rotate(calc(var(--tear) * -1.5deg)); transition: transform 160ms linear; }
+  .adm__no, .adm__kind { writing-mode: horizontal-tb; transform: none; font-size: 10px; letter-spacing: 0.08em; }
+  .adm__tick { width: 24px; height: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .adm__stub { transition: none; transform: none; } .adm__main::after { display: none; } }
+/* short desktop screens (768 to 820 tall): the ticket tighter so the title page stays on one screen */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .adm__main { padding: var(--s-4) var(--s-5); gap: var(--s-3); }
+  .title-main .adm__main h1 { font-size: clamp(36px, 2.6vw + 10px, 52px); }
+  .adm__stub { padding: var(--s-4) 0; }
+  .title-main { gap: var(--s-4); }
+}
+/* Bảng 1 on a phone, after the longer roles (Dec 16): the same layout, tighter, so §1 keeps its two screens */
+@media (max-width: 639px) {
+  .roster tr { padding-block: var(--s-2); row-gap: 2px; }
+  .roster__pic { aspect-ratio: 342 / 88; margin-bottom: var(--s-1); }
+  .roster__name { font-size: 24px; margin-bottom: 2px; }
+  .roster td { font-size: 14px; line-height: 1.4; grid-template-columns: 92px minmax(0, 1fr); }
+  .roster td::before { font-size: 10.5px; }
+}
