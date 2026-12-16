@@ -200,8 +200,6 @@ section.paper-title dl.hero__facts.spec { display: grid; grid-template-columns: 
 @media (max-width: 639px) { .defs { row-gap: var(--s-3); } .defs > div { padding-bottom: var(--s-3); grid-column: 1 / -1; } }
 
 /* ---------- Quy trình: each step's timing as a code over its name */
-.mo-pc__step > .step-code { font-size: 11.5px; margin: 0 0 var(--s-2); }
-.step-code .code__n { margin-right: 10px; }
 .pc-note { margin: var(--s-5) 0 0; color: var(--muted); font-size: var(--t-small); }
 
 /* ---------- Tư vấn: the number on a ticket, its stub with the checkbox */
@@ -245,11 +243,6 @@ section.paper-title dl.hero__facts.spec { display: grid; grid-template-columns: 
   .defs > div { grid-column: auto; padding-bottom: var(--s-4); }
 }
 
-/* the steps at rest on a phone: exactly two screens, the steps inside */
-@media (max-width: 639px) {
-  main > #quy-trinh[data-moment][data-moment]:not(.is-live) { height: auto; min-height: calc(2 * 100lvh); }
-  #quy-trinh[data-moment]:not(.is-live) .mo-pc__visual > img { aspect-ratio: 4 / 3; max-height: 36svh; }
-}
 @media (max-width: 639px) { .map { flex: none; height: auto; } }
 @media (min-width: 640px) and (max-width: 1023px) { .map { aspect-ratio: 4 / 3; } }
 @media (max-width: 374px) { header.nav .nav__bar > .nav__actions { display: none; } }
@@ -273,20 +266,12 @@ section.paper-title dl.hero__facts.spec { display: grid; grid-template-columns: 
   .defs dt { font-size: 17px; gap: 2px; }
   .defs dd { font-size: 15px; line-height: 1.5; }
   .defs { row-gap: var(--s-2); }
-  #quy-trinh[data-moment]:not(.is-live) .mo-pc__visual > img { max-height: 21svh; }
 }
 
 /* ---------- the footnote */
 .fn-ref { font-family: var(--font-mono); font-weight: 600; color: var(--muted); margin-left: 2px; }
 .footnote { padding-top: var(--s-3); background: linear-gradient(var(--line-strong), var(--line-strong)) top left / 96px 1px no-repeat; }
 
-/* ---------- tablets (640-1023): the steps at rest, text left and its picture right, so the section is one screen */
-@media (min-width: 640px) and (max-width: 1023px) {
-  #quy-trinh[data-moment]:not(.is-live) .mo-pc__step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr); column-gap: var(--gutter); align-items: start; }
-  #quy-trinh[data-moment]:not(.is-live) .mo-pc__step > :not(.mo-pc__visual) { grid-column: 1; }
-  #quy-trinh[data-moment]:not(.is-live) .mo-pc__step > .mo-pc__visual { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
-  #quy-trinh[data-moment]:not(.is-live) .mo-pc__visual > img { aspect-ratio: 4 / 3; max-height: none; width: 100%; height: auto; }
-}
 /* 1024 wide with a short screen (768): Bảng 1 tighter so the table stays on its one screen */
 @media (min-width: 1024px) and (max-height: 820px) {
   .roster__pic { width: 112px; height: 56px; }
@@ -454,3 +439,60 @@ section.paper-title dl.hero__facts.spec { display: grid; grid-template-columns: 
   #danh-cho-ai .tile h3 { grid-column: 2; font-size: 18px; }
   #danh-cho-ai .tile p:not(.code) { grid-column: 1 / -1; }
 }
+
+/* ---------- 6 Quy trình: a schematic timeline (founder, Dec 16: no pinned scroll, nothing generic).
+   From 1024 one rail runs across the page, each phase a column under its own segment; the marks are the
+   copy's: D-3 tuần, chốt phương án, load-in D-1, show, and the flow check D-2 to D-1 in orange at the end of
+   Triển khai. Under 1024 the rail turns down the left edge. Segments are equal: the dates vary by show. */
+.tl { list-style: none; margin: var(--s-7) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto 1fr auto; column-gap: var(--gutter); }
+.tl__step { position: relative; display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: var(--s-3); min-width: 0; }
+.tl__rail { position: relative; height: 42px; margin: 0 calc(-1 * var(--gutter)) var(--s-3) 0; }
+.tl__step:last-child .tl__rail { margin-right: 0; }
+.tl__rail::before { content: ""; position: absolute; left: 0; right: 0; bottom: 5px; height: 2px; background: var(--ink); }
+.tl__mark, .tl__check { position: absolute; top: 0; margin: 0; white-space: nowrap; font-size: 11px; color: var(--ink); }
+.tl__mark { left: 0; }
+.tl__mark::after { content: ""; position: absolute; left: 0; top: 30px; width: 12px; height: 12px; box-sizing: border-box; border: 2px solid var(--ink); border-radius: 2px; background: var(--bg); }
+.tl__mark--end { left: auto; right: 0; }
+.tl__mark--end::after { left: auto; right: 0; border-color: var(--orange); background: var(--orange); }
+.tl__check { right: calc(var(--gutter) + var(--s-4)); color: var(--orange); }
+.tl__check::after { content: ""; position: absolute; left: 0; right: 0; top: 33px; height: 6px; border-radius: 3px; background: var(--orange); }
+.tl__when { color: var(--muted); font-size: 11px; }
+.tl__when .code__n { margin-right: 4px; }
+.tl__step h3 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.05; letter-spacing: -0.02em; color: var(--ink); }
+.tl__d { margin: 0; max-width: 42ch; }
+.tl__pic { margin: var(--s-3) 0 0; border-radius: var(--r-md); overflow: hidden; align-self: end; }
+.tl__pic img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform 600ms cubic-bezier(.16, 1, .3, 1); }
+.tl__step:nth-child(2) .tl__pic img { object-position: 50% 35%; }
+@media (hover: hover) { .tl__step:hover .tl__pic img { transform: scale(1.03); } }
+.tl__step:hover .tl__mark::after { background: var(--ink); }
+#quy-trinh .pc-note { margin-top: var(--s-6); }
+@media (min-width: 1024px) and (max-height: 820px) { .tl { margin-top: var(--s-5); } .tl__pic img { aspect-ratio: 16 / 9; } }
+
+/* under 1024: the rail down the left edge; each phase opens on its mark */
+@media (max-width: 1023px) {
+  .tl { display: block; margin-top: var(--s-6); }
+  .tl__step { display: grid; grid-template-rows: none; row-gap: var(--s-2); padding: 0 0 var(--s-7) 32px; }
+  .tl__step:last-child { padding-bottom: 44px; }
+  .tl__rail { position: static; height: auto; margin: 0; }
+  .tl__rail::before { left: 5px; right: auto; top: 6px; bottom: 0; width: 2px; height: auto; }
+  .tl__step:last-child .tl__rail::before { bottom: 16px; }
+  .tl__mark { position: static; display: block; font-size: 12px; }
+  .tl__mark::after { left: 0; top: 2px; }
+  .tl__mark--end { position: absolute; left: 32px; right: auto; top: auto; bottom: 0; }
+  .tl__mark--end::after { left: -32px; right: auto; top: 1px; }
+  .tl__check { display: none; }
+  .tl__pic { margin-top: var(--s-2); }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .tl__step { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); column-gap: var(--gutter); align-items: start; }
+  .tl__step > :not(.tl__pic) { grid-column: 1; }
+  .tl__pic { grid-column: 2; grid-row: 1 / span 4; margin: 0; align-self: start; }
+  .tl__pic img { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 639px) {
+  .tl__step { padding-bottom: var(--s-6); }
+  .tl__step h3 { font-size: 24px; }
+  .tl__pic img { aspect-ratio: 16 / 9; }
+}
+@media (prefers-reduced-motion: reduce) { .tl__pic img { transition: none; } .tl__step:hover .tl__pic img { transform: none; } }
+@media (min-width: 1024px) and (max-width: 1279px) { .tl__when { letter-spacing: 0.01em; font-size: 10.5px; } }
