@@ -1,0 +1,7 @@
+{
+  "redirects": [
+    { "source": "/calculator.html", "destination": "/", "permanent": true },
+    { "source": "/faq.html", "destination": "/", "permanent": true },
+    { "source": "/lien-he.html", "destination": "/#tu-van", "permanent": true }
+  ]
+}
