@@ -583,3 +583,22 @@ main > section#dich-vu:has(.svc[data-open]) { height: auto; min-height: 100svh; 
 .ticket__main { container-type: inline-size; }
 .ticket .call__num { font-family: var(--font-display); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; font-size: min(44px, 11.5cqi); white-space: nowrap; }
 .ticket .copy-phone__note { font-family: var(--font-mono); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--orange); }
+
+/* ---------- hero, Dec 16 (founder: the title page looked cluttered). The contents list is gone; the three facts
+   stand alone beside the ticket, label over value, their rows sharing the ticket's height exactly (the ticket,
+   the abstract and the buttons sit on the title grid's own rows; the facts take the first row only). */
+@media (min-width: 1024px) {
+  .paper-title .title-grid { row-gap: var(--s-5); }
+  .title-main { display: contents; }
+  .title-main > .adm { grid-column: 1 / span 7; grid-row: 1; }
+  .title-main > .abstract { grid-column: 1 / span 7; grid-row: 2; }
+  .title-main > .btn-row { grid-column: 1 / span 7; grid-row: 3; }
+  .title-side { grid-column: 8 / span 5; grid-row: 1; align-self: stretch; display: flex; flex-direction: column; }
+  section.paper-title dl.hero__facts.spec { flex: 1; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); }
+  .spec > div, .spec > div:first-child { grid-template-columns: minmax(0, 1fr); align-content: center; row-gap: var(--s-2); padding-block: var(--s-3); }
+  .spec > div:first-child { border-top: 0; }
+  .spec > div:last-child { background: none; }
+  .spec dd { font-family: var(--font-display); font-weight: 800; font-size: clamp(22px, 1vw + 10px, 28px); line-height: 1.2; letter-spacing: -0.01em; }
+}
+@media (min-width: 1024px) and (max-height: 820px) { .paper-title .title-grid { row-gap: var(--s-4); } }
+@media (min-width: 640px) and (max-width: 1023px) { .title-side { grid-template-columns: minmax(0, 1fr); } }
