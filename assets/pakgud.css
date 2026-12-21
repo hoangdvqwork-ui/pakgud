@@ -486,65 +486,64 @@ main > section#dich-vu:has(.svc[data-open]) { height: auto; min-height: 100svh; 
 @media (min-width: 1024px) { .ops__panel { position: sticky; top: calc(var(--nav, 72px) + var(--s-4)); } }
 .ops__bar > .ops__count { flex-basis: 100%; }
 
-/* ---------- Bảng 1 list preview (components/Roster.tsx), from 1024: the table at the left without thumbnails, a
-   highlight bar sliding to the row under the pointer, its photograph in one fixed frame at the right. */
-.roster-lp__frame { display: none; }
-@media (min-width: 1024px) {
-  .roster-lp { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
-  .roster-lp__box { grid-column: 1 / span 7; position: relative; isolation: isolate; }
-  .roster-lp__bar { position: absolute; left: 0; right: 0; top: 0; height: 0; z-index: -1; border-radius: 6px; background: var(--surface); box-shadow: inset 3px 0 0 var(--orange); transition: transform 380ms cubic-bezier(.2, .7, .2, 1), height 380ms cubic-bezier(.2, .7, .2, 1); }
+/* ---------- Bảng 1 after "Interactive List Preview" (components/Roster.tsx). From 1024 with a fine pointer: the
+   table across the wrap without thumbnails; a navy bar slides to the row under the pointer, whose text turns cream;
+   the row's photograph opens over the table in a difference layer (inverted, so it reads true on the cream). */
+.roster-lp__bar, .roster-lp__layer { display: none; }
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .roster-lp__box { position: relative; isolation: isolate; background: var(--bg); }
+  .roster-lp__bar { display: block; position: absolute; left: 0; right: 0; top: 0; height: 0; opacity: 0; z-index: 1; pointer-events: none; border-radius: 6px; background: var(--ink);
+    transition: transform 350ms cubic-bezier(.215, .61, .355, 1), height 350ms cubic-bezier(.215, .61, .355, 1), opacity 350ms ease-out; }
+  .roster-lp__layer { display: block; position: absolute; inset: 0; z-index: 2; pointer-events: none; mix-blend-mode: difference; will-change: transform; }
+  .roster-lp__pic { position: absolute; left: 35%; top: 50%; width: 19.5rem; height: 22.5rem; margin-top: -11.25rem; visibility: hidden; clip-path: inset(50%); will-change: clip-path, opacity; }
+  .roster-lp__pic > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: invert(1); }
+  .roster-lp .roster { position: relative; z-index: 3; }
   .roster-lp .roster__pic { display: none; }
-  .roster-lp .roster tbody th { width: 30%; }
-  .roster-lp .roster tbody th, .roster-lp .roster thead th:first-child { padding-left: var(--s-4); }
   .roster-lp .roster tbody tr { cursor: default; }
-  .roster-lp .roster tbody tr:not([data-on]) .roster__name { color: color-mix(in oklab, var(--ink) 55%, var(--bg)); transition: color 240ms ease; }
-  .roster-lp__frame { grid-column: 8 / span 5; display: block; position: sticky; top: calc(var(--nav, 72px) + var(--s-4)); margin: 0; aspect-ratio: 4 / 3; border-radius: var(--r-md); overflow: hidden; background: var(--surface); --notch: 12px; }
-  .roster-lp__frame > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.03); transition: opacity 420ms ease, transform 700ms cubic-bezier(.16, 1, .3, 1); }
-  .roster-lp__frame > img.is-on { opacity: 1; transform: none; }
+  .roster-lp .roster tbody th, .roster-lp .roster thead th:first-child { padding-left: var(--s-4); }
+  .roster-lp .roster tbody th { width: 28%; }
+  .roster-lp .roster td:nth-child(2) { width: 18%; }
+  .roster-lp .roster td:nth-child(3) { width: 22%; }
+  .roster-lp .roster tbody th, .roster-lp .roster td, .roster-lp .roster__name { transition: color 350ms cubic-bezier(.215, .61, .355, 1); }
+  .roster-lp .roster tbody tr[data-on] th, .roster-lp .roster tbody tr[data-on] td, .roster-lp .roster tbody tr[data-on] .roster__name { color: var(--bg); }
+  .roster-lp .roster__name { font-size: clamp(26px, 1.4vw + 10px, 34px); }
 }
-@media (min-width: 1024px) and (max-height: 820px) { .roster-lp__frame { aspect-ratio: 3 / 2; } }
-@media (prefers-reduced-motion: reduce) { .roster-lp__bar, .roster-lp__frame > img, .roster__name { transition: none; } }
-@media (min-width: 1024px) {
-  .roster-lp .roster tbody th { width: 31%; }
-  .roster-lp .roster td:nth-child(2) { width: 15%; }
-  .roster-lp .roster td:nth-child(3) { width: 21%; }
-  .roster-lp .roster__name { font-size: clamp(26px, 1.4vw + 10px, 32px); }
-}
+@media (prefers-reduced-motion: reduce) { .roster-lp__bar, .roster-lp .roster tbody th, .roster-lp .roster td, .roster-lp .roster__name { transition: none; } }
 
-/* ---------- the hero headline on a ticket (components/HeroTicket.tsx). Navy main part with the headline, a
-   perforated stub with a dithered ground and the tick. --tear (0-1) pulls the stub off along the perforation;
-   --mx moves a glare across the main part: the pointer drives both on desktop, the scroll on touch screens. */
-.adm { --stub: 104px; --tear: 0; --mx: -0.3; --n: 11px; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--stub); }
-.adm__main { position: relative; overflow: hidden; display: grid; gap: var(--s-4); padding: var(--s-6) var(--s-7) var(--s-6) var(--s-6); background: var(--ink); color: var(--bg); border-radius: var(--r-lg) 0 0 var(--r-lg);
-  -webkit-mask: radial-gradient(circle var(--n) at 100% 0, #0000 98%, #000), radial-gradient(circle var(--n) at 100% 100%, #0000 98%, #000); -webkit-mask-composite: source-in;
-          mask: radial-gradient(circle var(--n) at 100% 0, #0000 98%, #000), radial-gradient(circle var(--n) at 100% 100%, #0000 98%, #000); mask-composite: intersect; }
+/* ---------- the hero headline on a ticket, after "Admit One Ticket" (components/HeroTicket.tsx). One card cut to
+   the ticket's shape (round corners, a notch top and bottom at the perforation), a dithered navy ground drawn by
+   components/Dither.tsx, a dashed perforation, a faint number on the stub. .adm carries the pointer tilt (set inline
+   by the script, eased back on leave); .adm__glare the light that follows the pointer. */
+.adm { --stub: 104px; --n: 11px; position: relative; transform: perspective(1200px) rotateX(0deg) rotateY(0deg) scale(1); transform-style: preserve-3d; transition: transform 420ms cubic-bezier(.22, 1, .36, 1); }
+.adm.is-hover { transition: none; will-change: transform; }
+.adm__card { --px: calc(100% - var(--stub)); position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) var(--stub); border-radius: var(--r-lg); overflow: hidden; background: var(--ink); color: var(--bg);
+  -webkit-mask: radial-gradient(circle var(--n) at var(--px) 0, #0000 98%, #000), radial-gradient(circle var(--n) at var(--px) 100%, #0000 98%, #000); -webkit-mask-composite: source-in;
+          mask: radial-gradient(circle var(--n) at var(--px) 0, #0000 98%, #000), radial-gradient(circle var(--n) at var(--px) 100%, #0000 98%, #000); mask-composite: intersect; }
+.adm__ground { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; }
+.adm__main { position: relative; display: grid; gap: var(--s-4); padding: var(--s-6) var(--s-7) var(--s-6) var(--s-6); }
 .adm__main > .code { color: color-mix(in oklab, var(--bg) 72%, transparent); }
 .title-main .adm__main h1 { color: var(--bg); }
-.adm__main::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(105deg, transparent calc(var(--mx) * 100% - 14%), color-mix(in oklab, var(--bg) 16%, transparent) calc(var(--mx) * 100%), transparent calc(var(--mx) * 100% + 14%)); }
-.adm__stub { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: var(--s-4); padding: var(--s-5) 0; color: var(--bg); border-radius: 0 var(--r-lg) var(--r-lg) 0; border-left: 2px dashed color-mix(in oklab, var(--bg) 45%, transparent);
-  background: radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--bg) 24%, transparent) 0.7px, transparent 1.1px) 0 0 / 4px 4px, var(--ink);
-  -webkit-mask: radial-gradient(circle var(--n) at 0 0, #0000 98%, #000), radial-gradient(circle var(--n) at 0 100%, #0000 98%, #000); -webkit-mask-composite: source-in;
-          mask: radial-gradient(circle var(--n) at 0 0, #0000 98%, #000), radial-gradient(circle var(--n) at 0 100%, #0000 98%, #000); mask-composite: intersect;
-  transform-origin: 0 100%; transform: translateX(calc(var(--tear) * 12px)) rotate(calc(var(--tear) * -1.5deg)); transition: transform 520ms cubic-bezier(.2, .7, .2, 1); }
-.adm__no, .adm__kind { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 11px; letter-spacing: 0.12em; color: color-mix(in oklab, var(--bg) 80%, transparent); white-space: nowrap; }
-.adm__tick { width: 30px; height: 30px; color: var(--orange); flex: none; }
-@media (hover: hover) and (pointer: fine) { .adm { cursor: default; } }
+.adm__stub { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: var(--s-4); padding: var(--s-5) 0;
+  background: repeating-linear-gradient(to bottom, color-mix(in oklab, var(--bg) 45%, transparent) 0 8px, transparent 8px 16px) left top / 2px 100% no-repeat; }
+.adm__wm { position: absolute; inset: 0; display: grid; place-items: center; writing-mode: vertical-rl; font-family: var(--font-display); font-weight: 800; font-size: calc(var(--stub) * 0.9); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: color-mix(in oklab, var(--bg) 9%, transparent); pointer-events: none; user-select: none; }
+.adm__no, .adm__kind { position: relative; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 11px; letter-spacing: 0.12em; color: color-mix(in oklab, var(--bg) 80%, transparent); white-space: nowrap; }
+.adm__tick { position: relative; width: 30px; height: 30px; color: var(--orange); flex: none; }
+.adm__glare { position: absolute; inset: 0; pointer-events: none; transition: background 420ms ease-out; }
+.adm.is-hover .adm__glare { transition: none; }
 @media (max-width: 1023px) { .adm { --stub: 80px; } .adm__main { padding: var(--s-5); } }
-/* a phone: the stub under the headline, the perforation across */
+/* a phone: the stub under the headline, the perforation and the notches across */
 @media (max-width: 639px) {
-  .adm { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 52px; --n: 9px; }
-  .adm__main { padding: var(--s-5) var(--s-4); border-radius: var(--r-lg) var(--r-lg) 0 0;
-    -webkit-mask: radial-gradient(circle var(--n) at 0 100%, #0000 98%, #000), radial-gradient(circle var(--n) at 100% 100%, #0000 98%, #000); -webkit-mask-composite: source-in;
-            mask: radial-gradient(circle var(--n) at 0 100%, #0000 98%, #000), radial-gradient(circle var(--n) at 100% 100%, #0000 98%, #000); mask-composite: intersect; }
-  .adm__stub { flex-direction: row; padding: 0 var(--s-4); border-left: 0; border-top: 2px dashed color-mix(in oklab, var(--bg) 45%, transparent); border-radius: 0 0 var(--r-lg) var(--r-lg);
-    -webkit-mask: radial-gradient(circle var(--n) at 0 0, #0000 98%, #000), radial-gradient(circle var(--n) at 100% 0, #0000 98%, #000); -webkit-mask-composite: source-in;
-            mask: radial-gradient(circle var(--n) at 0 0, #0000 98%, #000), radial-gradient(circle var(--n) at 100% 0, #0000 98%, #000); mask-composite: intersect;
-    transform-origin: 0 0; transform: translateY(calc(var(--tear) * 10px)) rotate(calc(var(--tear) * -1.5deg)); transition: transform 160ms linear; }
+  .adm { --stub: 52px; --n: 9px; }
+  .adm__card { --py: calc(100% - var(--stub)); grid-template-columns: minmax(0, 1fr); grid-template-rows: auto var(--stub);
+    -webkit-mask: radial-gradient(circle var(--n) at 0 var(--py), #0000 98%, #000), radial-gradient(circle var(--n) at 100% var(--py), #0000 98%, #000); -webkit-mask-composite: source-in;
+            mask: radial-gradient(circle var(--n) at 0 var(--py), #0000 98%, #000), radial-gradient(circle var(--n) at 100% var(--py), #0000 98%, #000); mask-composite: intersect; }
+  .adm__main { padding: var(--s-5) var(--s-4); }
+  .adm__stub { flex-direction: row; padding: 0 var(--s-4); background: repeating-linear-gradient(to right, color-mix(in oklab, var(--bg) 45%, transparent) 0 8px, transparent 8px 16px) left top / 100% 2px no-repeat; }
+  .adm__wm { display: none; }
   .adm__no, .adm__kind { writing-mode: horizontal-tb; transform: none; font-size: 10px; letter-spacing: 0.08em; }
   .adm__tick { width: 24px; height: 24px; }
 }
-@media (prefers-reduced-motion: reduce) { .adm__stub { transition: none; transform: none; } .adm__main::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { .adm, .adm__glare { transition: none; transform: none; } }
 /* short desktop screens (768 to 820 tall): the ticket tighter so the title page stays on one screen */
 @media (min-width: 1024px) and (max-height: 820px) {
   .adm__main { padding: var(--s-4) var(--s-5); gap: var(--s-3); }
