@@ -1,7 +1,29 @@
 {
   "redirects": [
-    { "source": "/calculator.html", "destination": "/", "permanent": true },
-    { "source": "/faq.html", "destination": "/", "permanent": true },
-    { "source": "/lien-he.html", "destination": "/#tu-van", "permanent": true }
+    {
+      "source": "/calculator.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/faq.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/lien-he.html",
+      "destination": "/#tu-van",
+      "permanent": true
+    },
+    {
+      "source": "/demo",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/demo/:path*",
+      "destination": "/",
+      "permanent": true
+    }
   ]
 }
